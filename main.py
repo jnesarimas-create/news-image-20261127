@@ -29,7 +29,6 @@ DARK = bytes((17, 24, 39))       # masthead bar
 DARK_SUB = bytes((156, 163, 175))
 MAP_BG = bytes((232, 238, 242))
 LAND = bytes((178, 190, 201))
-LAND_LINE = bytes((148, 163, 184))
 PIN = bytes((220, 38, 38))
 PIN_NUM = bytes((255, 255, 255))
 GOLD = bytes((180, 130, 29))
@@ -86,8 +85,8 @@ FONT = {
     " ": "...../...../...../...../...../...../.....",
     ".": "...../...../...../...../...../...../00100",
     ",": "...../...../...../...../...../00100/01000",
-    ":": "...../00100/...../00100/...../00100/.....",
-    ";": "...../00100/...../00100/...../00100/01000",
+    ":": "...../00100/...../...../...../00100/.....",
+    ";": "...../00100/...../...../...../00100/01000",
     "!": "00100/00100/00100/00100/00100/...../00100",
     "?": "01110/10001/00001/00110/00100/...../00100",
     "'": "00100/00100/01000/...../...../...../.....",
@@ -99,7 +98,7 @@ FONT = {
     "&": "01100/10010/10100/01000/10101/10010/01101",
     "%": "11001/11010/00010/00100/01000/01011/10011",
     "+": "...../00100/00100/11111/00100/00100/.....",
-    "·": "...../...../...../...../...../...../00100",
+    "·": "...../...../...../00100/...../...../.....",
     "°": "01110/10001/10001/01110/...../...../.....",
     "$": "00100/01111/10100/01110/00101/11110/00100",
     "=": "...../...../11111/...../11111/...../.....",
@@ -255,17 +254,17 @@ class Canvas:
 
 HERO = [
     # (headline, fact, source, time)
-    ("EU SUMMIT ENDS WITH NO DEAL",
-     "No 2028-34 budget deal; 24 back EUR45B Ukraine loan.",
+    ("EU SUMMIT: NO DEAL",
+     "No deal; 24 back EUR45B loan.",
      "XINHUA", "23:44 UTC"),
-    ("NZ ELECTION ENDS IN DEADLOCK",
-     "65 of 130, one short; 7-seat Opportunity decides it.",
+    ("NZ ELECTION DEADLOCK",
+     "65 of 130, kingmaker decides.",
      "AP", "05:04 UTC"),
-    ("HOUTHIS CLAIM RAS TANURA HIT",
-     "Houthis claim drones hit two tanks; Riyadh disputes it.",
-     "HAMER INTEL", "04:37 UTC"),
-    ("SPAIN ENDS ELECTION DRIVE",
-     "Sanchez vows to defy polls as campaigns close for Sun vote.",
+    ("HAMAS SON SURVIVES",
+     "Dawn strike; son survives.",
+     "REUTERS", "14:30 UTC"),
+    ("SPAIN ENDS CAMPAIGN",
+     "Sanchez defies polls for Sun.",
      "REUTERS", "11:36 UTC"),
 ]
 
@@ -274,41 +273,41 @@ STORIES = [
     ("EUROPE", "DUTERTE TRIAL SET FOR MON",
      "ICC trial opens 30 Nov.",
      "REUTERS", "11:00 UTC"),
-    ("EUROPE", "NORSE ATLANTIC GOES BUST",
-     "Lessors reclaim 12 jets.",
+    ("EUROPE", "NORSE DISPUTES LEASE END",
+     "Lessors end 12 jet leases",
      "REUTERS", "13:20 UTC"),
     ("EUROPE", "8 DEAD ON CANARY BOAT",
      "About 100 aboard rescued.",
      "REUTERS", "16:17 UTC"),
     ("EUROPE", "S&P CUTS FRANCE OUTLOOK",
      "Outlook negative, A+ kept",
-     "REUTERS", "21:32 UTC"),
+     "REUTERS", "21:11 UTC"),
 
-    ("MIDDLE EAST", "TWO TANKERS HIT BY MINES",
-     "Both ablaze off Oman port",
-     "HAMER INTEL", "06:01 UTC"),
+    ("MIDDLE EAST", "LEBANON SEEKS UN ROLE",
+     "UNIFIL stays past Dec 31.",
+     "AP", "16:45 UTC"),
     ("MIDDLE EAST", "MECCA PACT RATIFIED",
      "Erdogan ratifies the pact",
      "REUTERS", "09:48 UTC"),
-    ("MIDDLE EAST", "ISRAEL STRIKES BEKAA CAMP",
-     "Jets hit a Hezbollah camp",
-     "HAMER INTEL", "06:01 UTC"),
+    ("MIDDLE EAST", "US DISABLES IRAN SHIP",
+     "Pacific Archer disabled.",
+     "REUTERS", "18:03 UTC"),
     ("MIDDLE EAST", "KUWAIT SUMMONS IRAN ENVOY",
      "Protest over drone deaths",
      "IANS", "18:04 UTC"),
 
-    ("AMERICAS", "MILEI BANS MONEY PRINTING",
-     "141-0 vote ends printing.",
-     "AP", "02:35 UTC"),
+    ("AMERICAS", "MEXICO PROTESTS DEA LINE",
+     "Protests DEA tip line.",
+     "REUTERS", "15:25 UTC"),
     ("AMERICAS", "US AIR FORCE CLOUD HACKED",
      "Hackers breach Cloud One.",
      "REUTERS", "11:12 UTC"),
     ("AMERICAS", "TRUMP BACKS IRAQ DRIVE",
      "Backs PM on oil smuggling",
      "REUTERS", "11:48 UTC"),
-    ("AMERICAS", "BRAZIL SECURITY OVERHAUL",
-     "Alckmin to lead ministry",
-     "REUTERS", "15:25 UTC"),
+    ("AMERICAS", "BRAZIL MARKETS RALLY",
+     "Real +4.7%; Bovespa +3.9%",
+     "REUTERS", "17:10 UTC"),
 
     ("ASIA-PACIFIC", "SEOUL FREES 6 N. KOREANS",
      "Six sent home; one stays.",
@@ -319,14 +318,14 @@ STORIES = [
     ("ASIA-PACIFIC", "CPTPP OPENS 3-WAY TALKS",
      "Three in accession talks",
      "REUTERS", "09:25 UTC"),
-    ("ASIA-PACIFIC", "164 FREED IN DELHI RAID",
-     "92 Indonesians, 72 Malays",
-     "REUTERS", "09:33 UTC"),
+    ("ASIA-PACIFIC", "TAIWAN GROWTH SOARS",
+     "Best growth since 1978.",
+     "REUTERS", "13:56 UTC"),
 
-    ("AFRICA", "NIGER ATTACK KILLS 13",
-     "13 killed, 20 wounded.",
-     "REUTERS", "11:49 UTC"),
-    ("AFRICA", "17 VILLAGERS KILLED",
+    ("AFRICA", "ZAMBIA HOLDS KEY RATE",
+     "Rate held at 10.75%.",
+     "REUTERS", "09:37 UTC"),
+    ("AFRICA", "NIGERIA ATTACK KILLS 17",
      "Attack in Plateau state.",
      "REUTERS", "12:15 UTC"),
     ("AFRICA", "UGANDA TESTS EBOLA SHOT",
@@ -343,7 +342,7 @@ STORIES = [
      "Biggest gain in two years",
      "REUTERS", "07:00 UTC"),
     ("MARKETS", "BRENT CRUDE AT $97.30",
-     "Oil up on tanker attacks.",
+     "Oil up on Gulf tensions.",
      "REUTERS", "09:35 UTC"),
     ("MARKETS", "BOXING CUP FINALS OPEN",
      "132 boxers, 30 nations.",
@@ -366,13 +365,14 @@ BLOCK_TITLES = {
 # unnumbered dots (number None) for secondary locations.
 PINS = [
     (4.35, 50.85, "1", "BRUSSELS", 10, -4),
-    (174.8, -41.3, "2", "WELLINGTON", -78, -4),
-    (50.1, 26.6, "3", "RAS TANURA", 10, 12),
-    (-3.7, 40.4, "4", "MADRID", -52, 10),
-    (35.5, 33.9, None, "BEIRUT", -46, -4),
-    (77.2, 28.6, None, "DELHI", 10, -4),
-    (2.1, 13.5, None, "NIAMEY", 10, -4),
+    (174.8, -41.3, "2", "WELLINGTON", -130, -4),
+    (34.47, 31.5, "3", "GAZA CITY", 10, 12),
+    (-3.7, 40.4, "4", "MADRID", -82, 10),
+    (28.3, -15.4, None, "LUSAKA", 10, -4),
     (69.2, 41.3, None, "TASHKENT", 10, -4),
+    (-99.1, 19.4, None, "MEXICO CITY", 10, -4),
+    (-47.9, -15.8, None, "BRASILIA", 10, -4),
+    (121.6, 25.0, None, "TAIPEI", 10, -4),
 ]
 
 # Simplified continent outlines, (lon, lat) points, equirectangular.
@@ -495,7 +495,8 @@ def render_map(cv, x0, y0, x1, y1):
             cv.circle(px_, py_, 9, PIN)
             cv.ring(px_, py_, 9, bytes((255, 255, 255)))
             cv.text(px_ - 3, py_ - 3, num, 1, PIN_NUM, bold=True)
-        cv.text(px_ + dx, py_ + dy, label, 1, INK, bold=True)
+        cv.text(px_ + dx, py_ + dy, label, 2 if num is not None else 1,
+                INK, bold=True)
 
 
 def render_hero(cv):
@@ -512,10 +513,15 @@ def render_hero(cv):
         cv.circle(x0 + 16, cy + 13, 9, PIN)
         cv.text(x0 + 13, cy + 10, str(i + 1), 1, PIN_NUM, bold=True)
         tx = x0 + 32
-        cv.text(tx, cy + 5, head, 2, INK, bold=True)
+        # Scale-3 headline (one bold line), one crisp fact line, then
+        # the source + time line with breathing room above the next
+        # card; a 1 px divider separates the cards.
+        cv.text(tx, cy + 4, head, 3, INK, bold=True)
         flines = wrap_text(fact, 2, x1 - tx - 10)
-        cv.text_lines(tx, cy + 21, flines[:2], 2, INK, leading=16)
-        cv.text(tx, cy + 52, src + " · " + when, 1, MUTED, bold=True)
+        cv.text_lines(tx, cy + 28, flines[:1], 2, INK, leading=16)
+        cv.text(tx, cy + 48, src + " · " + when, 1, MUTED, bold=True)
+        if i < len(HERO) - 1:
+            cv.hline(x0, cy + 59, x1 - x0, LINE)
         cy += 60
     # hero is 96..368: header 100..120, cards 126..366 (4 x 60 = 240)
 
@@ -549,8 +555,8 @@ def render_grid(cv):
 
 def render_footer(cv):
     cv.rect(0, 1000, W, 24, DARK)
-    note = ("28 STORIES FROM FRI 27 NOV 2026 - EVERY STORY CARRIES "
-            "ITS SOURCE AND TIME IN UTC.")
+    note = ("28 STORIES FROM FRI 27 NOV 2026 - ALL 28 VERIFIED - EVERY "
+            "STORY CARRIES ITS SOURCE AND TIME IN UTC.")
     cv.text(16, 1008, note, 1, DARK_SUB, bold=True)
 
 

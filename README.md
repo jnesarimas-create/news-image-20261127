@@ -23,7 +23,7 @@ A single Python 3 program (`main.py`, standard library only) that draws one
   source + HH:MM UTC line.
 - Every figure was cross-checked against the cited source before being
   written into the program (Reuters, Xinhua, AP, AAP, IANS, Yonhap,
-  World Boxing, and Hamer Intel reporting from 27 Nov 2026). No story is
+  World Boxing). No story is
   dated before 27 Nov 2026 and none after the cutoff; no two rows share
   one event. Every story carries a named source and an HH:MM UTC time.
 
@@ -34,7 +34,7 @@ python3 main.py                 # writes /output/entry.png
 python3 main.py /tmp/entry.png  # or any path you choose
 ```
 
-Requirements: Python 3.12+ (standard library only — `zlib`, `struct`, `os`,
+Requirements: Python 3.13 (standard library only — `zlib`, `struct`, `os`,
 `sys`). **No network access at run time**: the verified dataset is hardcoded
 in `main.py`; the program makes zero network calls and reads no files.
 
@@ -63,9 +63,9 @@ Output: exactly 1024×1024 px, ~40 KB (limit 1 MiB).
   polygons, the 28-story dataset, and the PNG encoder.
 - `README.md` — this file.
 - `LICENSE` — MIT.
+- `.gitignore` — keeps `__pycache__` and local run outputs out of the repo.
 
 ## Sources
 
-Stories cite Reuters, AP, Xinhua, AAP, IANS, Yonhap, World Boxing, and
-Hamer Intel, with the publication or event time in UTC for every story.
+Stories cite Reuters, AP, Xinhua, AAP, IANS, Yonhap, and World Boxing, with the publication or event time in UTC for every story.
 Times are publication/event times as reported by the cited source.
