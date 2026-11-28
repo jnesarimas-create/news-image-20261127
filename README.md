@@ -16,12 +16,16 @@ A single Python 3 program (`main.py`, standard library only) that draws one
   each with its **source and time**, all in English.
 - Six regions and seven beats: Europe, Middle East, Americas, Asia-Pacific,
   Africa, Markets · Science · Sport — including Africa, which most roundups skip.
-- Layout: masthead, a vector world map with 8 numbered pins for the top
-  locations, a "Top 4 Stories" column, and a 6-block regional wire grid.
+- Layout: masthead, a vector world map with 4 numbered pins matching the
+  Top 4 stories plus unnumbered dots for secondary locations, a "Top 4
+  Stories" column, and a 6-block regional wire grid. Each grid story is
+  one bold coloured headline line, one concise summary line, and a
+  source + HH:MM UTC line.
 - Every figure was cross-checked against the cited source before being
-  written into the program (Reuters timestamps, Xinhua, AP, Hamer Intel
-  brief, and other wire reporting from 27 Nov 2026). No story is dated
-  before 27 Nov 2026 and none after the cutoff; no two rows share one event.
+  written into the program (Reuters, Xinhua, AP, AAP, IANS, Yonhap,
+  World Boxing, and Hamer Intel reporting from 27 Nov 2026). No story is
+  dated before 27 Nov 2026 and none after the cutoff; no two rows share
+  one event. Every story carries a named source and an HH:MM UTC time.
 
 ## Run it
 
@@ -62,8 +66,6 @@ Output: exactly 1024×1024 px, ~40 KB (limit 1 MiB).
 
 ## Sources
 
-Stories cite Reuters, AP, Xinhua, Euronews, Kyiv Post, Hamer Intel, Open
-Chronicle, ESA, IEA, and official/national sources, with the publication or
-event time in UTC where the source gave one, otherwise the day (27 NOV).
-Times are publication/event times as reported by the cited source — nothing
-was invented.
+Stories cite Reuters, AP, Xinhua, AAP, IANS, Yonhap, World Boxing, and
+Hamer Intel, with the publication or event time in UTC for every story.
+Times are publication/event times as reported by the cited source.

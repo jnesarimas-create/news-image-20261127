@@ -21,6 +21,8 @@ W, H = 1024, 1024
 BG = bytes((250, 249, 246))      # warm off-white
 INK = bytes((17, 24, 39))        # near-black
 MUTED = bytes((107, 114, 128))   # grey for tags
+SLATE = bytes((51, 65, 85))      # dark slate for grid summaries
+SRC = bytes((75, 85, 99))        # slate grey for source/time lines
 CARD = bytes((255, 255, 255))
 LINE = bytes((209, 213, 219))
 DARK = bytes((17, 24, 39))       # masthead bar
@@ -245,106 +247,107 @@ class Canvas:
 # ------------------------------------------------------------------ dataset
 # 28 distinct single-event stories from Fri 27 Nov 2026 (UTC).
 # Each: (region, lead, detail, source, time).
-# Leads fit one line, details fit three lines in a grid block.
-# Times are the cited source's publication/event time in UTC where known,
-# otherwise the day (27 NOV). No story is dated before 27 Nov 2026 and
-# none after the 27 Nov cutoff. No two rows share one event.
+# Leads are one line; details are one concise line. Every story
+# carries a named source and an HH:MM UTC time: the source's
+# publication or event time in UTC. No story is dated before
+# 27 Nov 2026 and none after the 27 Nov cutoff. No two rows
+# share one event.
 
 HERO = [
     # (headline, fact, source, time)
     ("EU SUMMIT ENDS WITH NO DEAL",
-     "No budget deal; loan undecided; 24 backed it.",
+     "No 2028-34 budget deal; 24 back EUR45B Ukraine loan.",
      "XINHUA", "23:44 UTC"),
     ("NZ ELECTION ENDS IN DEADLOCK",
      "65 of 130, one short; 7-seat Opportunity decides it.",
      "AP", "05:04 UTC"),
-    ("DRONES HIT RAS TANURA",
-     "Drones reportedly destroy two oil tanks at Ras Tanura.",
+    ("HOUTHIS CLAIM RAS TANURA HIT",
+     "Houthis claim drones hit two tanks; Riyadh disputes it.",
      "HAMER INTEL", "04:37 UTC"),
-    ("BRENT CRUDE NEARS $98",
-     "Oil $97.71 on tanker attacks; gold near $3,565.",
-     "REUTERS", "27 NOV"),
+    ("SPAIN ENDS ELECTION DRIVE",
+     "Sanchez vows to defy polls as campaigns close for Sun vote.",
+     "REUTERS", "11:36 UTC"),
 ]
 
 # (region, lead, detail, source, time) - grid stories, 4 per region block.
 STORIES = [
-    ("EUROPE", "DE COS TO LEAD ECB",
-     "Pablo Hernandez de Cos backed to succeed Lagarde as ECB chief in Feb 2027.",
-     "EURONEWS", "27 NOV"),
-    ("EUROPE", "RUSSIAN SABOTAGE UP 16%",
-     "IISS: sabotage incidents in Europe up 16% in the year to Sept 2026.",
-     "REUTERS", "27 NOV"),
-    ("EUROPE", "SPAIN ENDS ELECTION DRIVE",
-     "Campaigns close as voters weigh housing, migration and the economy.",
-     "OPEN CHRONICLE", "27 NOV"),
-    ("EUROPE", "SERBIA SETS DEC 27 VOTE",
-     "Presidential vote set for 27 Dec after a student win in parliament.",
-     "SERBIA", "27 NOV"),
+    ("EUROPE", "DUTERTE TRIAL SET FOR MON",
+     "ICC trial opens 30 Nov.",
+     "REUTERS", "11:00 UTC"),
+    ("EUROPE", "NORSE ATLANTIC GOES BUST",
+     "Lessors reclaim 12 jets.",
+     "REUTERS", "13:20 UTC"),
+    ("EUROPE", "8 DEAD ON CANARY BOAT",
+     "About 100 aboard rescued.",
+     "REUTERS", "16:17 UTC"),
+    ("EUROPE", "S&P CUTS FRANCE OUTLOOK",
+     "Outlook negative, A+ kept",
+     "REUTERS", "21:32 UTC"),
 
     ("MIDDLE EAST", "TWO TANKERS HIT BY MINES",
-     "Two tankers hit by mines catch fire near Oman's Khasab port, Iran says.",
+     "Both ablaze off Oman port",
      "HAMER INTEL", "06:01 UTC"),
-    ("MIDDLE EAST", "MECCA DEFENCE PACT SEALED",
-     "Erdogan seals Turkey-Saudi-Pakistan defence pact.",
-     "REUTERS", "27 NOV"),
+    ("MIDDLE EAST", "MECCA PACT RATIFIED",
+     "Erdogan ratifies the pact",
+     "REUTERS", "09:48 UTC"),
     ("MIDDLE EAST", "ISRAEL STRIKES BEKAA CAMP",
-     "Israeli jets hit a Hezbollah camp in Lebanon's Bekaa.",
+     "Jets hit a Hezbollah camp",
      "HAMER INTEL", "06:01 UTC"),
     ("MIDDLE EAST", "KUWAIT SUMMONS IRAN ENVOY",
-     "Kuwait summons Iran's envoy over a drone attack that killed two Italians.",
-     "KUWAIT", "27 NOV"),
+     "Protest over drone deaths",
+     "IANS", "18:04 UTC"),
 
-    ("AMERICAS", "TRUMP SOFTENS NATO TEXT",
-     "Trump said to have softened a joint NATO text for Rutte.",
-     "KYIV POST", "27 NOV"),
+    ("AMERICAS", "MILEI BANS MONEY PRINTING",
+     "141-0 vote ends printing.",
+     "AP", "02:35 UTC"),
     ("AMERICAS", "US AIR FORCE CLOUD HACKED",
-     "Hackers breach the Air Force Cloud One platform; services disrupted.",
-     "REUTERS", "27 NOV"),
-    ("AMERICAS", "800,000 WITHOUT POWER",
-     "Thanksgiving storms leave 800,000+ without power on both coasts.",
-     "US MEDIA", "27 NOV"),
+     "Hackers breach Cloud One.",
+     "REUTERS", "11:12 UTC"),
+    ("AMERICAS", "TRUMP BACKS IRAQ DRIVE",
+     "Backs PM on oil smuggling",
+     "REUTERS", "11:48 UTC"),
     ("AMERICAS", "BRAZIL SECURITY OVERHAUL",
-     "Lula to tap VP Alckmin to lead a new Public Security Ministry.",
-     "REUTERS", "27 NOV"),
+     "Alckmin to lead ministry",
+     "REUTERS", "15:25 UTC"),
 
+    ("ASIA-PACIFIC", "SEOUL FREES 6 N. KOREANS",
+     "Six sent home; one stays.",
+     "YONHAP", "03:53 UTC"),
+    ("ASIA-PACIFIC", "PATTERSON IN HIGH COURT",
+     "Fights murder convictions",
+     "AAP", "05:26 UTC"),
     ("ASIA-PACIFIC", "CPTPP OPENS 3-WAY TALKS",
-     "Bloc agrees accession talks with UAE, Indonesia and Philippines.",
+     "Three in accession talks",
      "REUTERS", "09:25 UTC"),
     ("ASIA-PACIFIC", "164 FREED IN DELHI RAID",
-     "Police free 92 Indonesians, 72 Malaysians in Delhi raid.",
+     "92 Indonesians, 72 Malays",
      "REUTERS", "09:33 UTC"),
-    ("ASIA-PACIFIC", "SHANGHAI STOCKS JUMP 3.7%",
-     "Shanghai's biggest gain in two years as Beijing pledges support.",
-     "DAILY SPARK", "27 NOV"),
-    ("ASIA-PACIFIC", "SEOUL FREES 6 N. KOREANS",
-     "Seoul sends six North Koreans home from a drifting boat.",
-     "SOUTH KOREA", "27 NOV"),
 
     ("AFRICA", "NIGER ATTACK KILLS 13",
-     "Militants kill 13 soldiers and wound 20 in southwestern Niger.",
+     "13 killed, 20 wounded.",
      "REUTERS", "11:49 UTC"),
     ("AFRICA", "17 VILLAGERS KILLED",
-     "Armed men kill at least 17 villagers in Nigeria's Plateau state.",
+     "Attack in Plateau state.",
      "REUTERS", "12:15 UTC"),
     ("AFRICA", "UGANDA TESTS EBOLA SHOT",
-     "Africa's first mRNA Ebola vaccine trial starts with Moderna.",
+     "First mRNA Ebola trial.",
      "REUTERS", "16:09 UTC"),
-    ("AFRICA", "EBOLA PASSES 12,000 CASES",
-     "Congo: 12,021 cases, 5,904 deaths; Ituri fighting hits response.",
-     "DRC HEALTH", "27 NOV"),
+    ("AFRICA", "MASHABA IS JOBURG MAYOR",
+     "ANC deal elects Mashaba",
+     "REUTERS", "17:46 UTC"),
 
-    ("MARKETS", "HERA REVEALS DART CRATER",
-     "Hera shows the crater left by NASA's DART smash into asteroid Dimorphos.",
-     "ESA", "27 NOV"),
-    ("MARKETS", "DURANT HITS 33,000 POINTS",
-     "Kevin Durant passes 33,000 career NBA points.",
-     "AP", "27 NOV"),
-    ("MARKETS", "RENEWABLES HIT 4,770 GW",
-     "IEA forecasts 4,770 gigawatts of renewables by 2031.",
-     "IEA", "27 NOV"),
-    ("MARKETS", "US GROWTH REVISED TO 4.3%",
-     "Trump demands a probe after the US revises growth up to 4.3%.",
-     "US MEDIA", "27 NOV"),
+    ("MARKETS", "CHINA PROFITS JUMP 20.1%",
+     "Fastest in five months.",
+     "REUTERS", "01:30 UTC"),
+    ("MARKETS", "SHANGHAI STOCKS JUMP 3.7%",
+     "Biggest gain in two years",
+     "REUTERS", "07:00 UTC"),
+    ("MARKETS", "BRENT CRUDE AT $97.30",
+     "Oil up on tanker attacks.",
+     "REUTERS", "09:35 UTC"),
+    ("MARKETS", "BOXING CUP FINALS OPEN",
+     "132 boxers, 30 nations.",
+     "WORLD BOXING", "12:00 UTC"),
 ]
 
 BLOCK_ORDER = ["EUROPE", "AMERICAS", "ASIA-PACIFIC",
@@ -358,16 +361,18 @@ BLOCK_TITLES = {
     "MARKETS": "MARKETS · SCIENCE · SPORT",
 }
 
-# Map pins: (lon, lat, number, label, label_dx, label_dy)
+# Map pins: (lon, lat, number, label, label_dx, label_dy).
+# Numbered pins 1-4 match Top Stories 1-4 exactly; the rest are
+# unnumbered dots (number None) for secondary locations.
 PINS = [
     (4.35, 50.85, "1", "BRUSSELS", 10, -4),
     (174.8, -41.3, "2", "WELLINGTON", -78, -4),
     (50.1, 26.6, "3", "RAS TANURA", 10, 12),
     (-3.7, 40.4, "4", "MADRID", -52, 10),
-    (35.5, 33.9, "5", "BEIRUT", -46, -4),
-    (77.2, 28.6, "6", "DELHI", 10, -4),
-    (2.1, 13.5, "7", "NIAMEY", 10, -4),
-    (15.3, -4.3, "8", "KINSHASA", 10, -4),
+    (35.5, 33.9, None, "BEIRUT", -46, -4),
+    (77.2, 28.6, None, "DELHI", 10, -4),
+    (2.1, 13.5, None, "NIAMEY", 10, -4),
+    (69.2, 41.3, None, "TASHKENT", 10, -4),
 ]
 
 # Simplified continent outlines, (lon, lat) points, equirectangular.
@@ -483,20 +488,24 @@ def render_map(cv, x0, y0, x1, y1):
     cv.text(x0 + 10, y0 + 8, "WHERE IT HAPPENED", 1, MUTED, bold=True)
     for lon, lat, num, label, dx, dy in PINS:
         px_, py_ = px(lon, lat)
-        cv.circle(px_, py_, 9, PIN)
-        cv.ring(px_, py_, 9, bytes((255, 255, 255)))
-        cv.text(px_ - 3, py_ - 3, num, 1, PIN_NUM, bold=True)
+        if num is None:
+            cv.circle(px_, py_, 5, PIN)
+            cv.ring(px_, py_, 5, bytes((255, 255, 255)))
+        else:
+            cv.circle(px_, py_, 9, PIN)
+            cv.ring(px_, py_, 9, bytes((255, 255, 255)))
+            cv.text(px_ - 3, py_ - 3, num, 1, PIN_NUM, bold=True)
         cv.text(px_ + dx, py_ + dy, label, 1, INK, bold=True)
 
 
 def render_hero(cv):
     # map panel
-    render_map(cv, 16, 96, 600, 376)
+    render_map(cv, 16, 96, 600, 368)
     # top-4 column
     x0, x1 = 612, 1008
     cv.text(x0, 100, "TOP 4 STORIES", 2, INK, bold=True)
     cv.hline(x0, 120, x1 - x0, INK)
-    cy = 128
+    cy = 126
     for i, (head, fact, src, when) in enumerate(HERO):
         cv.rect(x0, cy, x1 - x0, 60, CARD)
         cv.rect(x0, cy, 3, 60, PIN)
@@ -505,17 +514,17 @@ def render_hero(cv):
         tx = x0 + 32
         cv.text(tx, cy + 5, head, 2, INK, bold=True)
         flines = wrap_text(fact, 2, x1 - tx - 10)
-        cv.text_lines(tx, cy + 21, flines[:2], 2, INK, leading=14)
-        cv.text(tx, cy + 50, src + " · " + when, 1, MUTED, bold=True)
-        cy += 62
-    # hero is 96..376: header 100..120, cards 128..376 (4 x 62 = 248)
+        cv.text_lines(tx, cy + 21, flines[:2], 2, INK, leading=16)
+        cv.text(tx, cy + 52, src + " · " + when, 1, MUTED, bold=True)
+        cy += 60
+    # hero is 96..368: header 100..120, cards 126..366 (4 x 60 = 240)
 
 
 def render_grid(cv):
     cols = [16, 352, 688]
-    rows = [384, 696]
+    rows = [374, 690]
     col_w = 320
-    row_h = 304
+    row_h = 306
     for bi, region in enumerate(BLOCK_ORDER):
         bx = cols[bi % 3]
         by = rows[bi // 3]
@@ -524,22 +533,24 @@ def render_grid(cv):
         cv.rect(bx, by, col_w, 28, REGION_COLORS[region])
         cv.text(bx + 10, by + 7, BLOCK_TITLES[region], 2,
                 bytes((255, 255, 255)), bold=True)
-        sy = by + 36
+        # One item per 68 px slot: 1 bold headline line in the region
+        # colour, 1 concise summary line in dark slate, then the
+        # source + HH:MM UTC line at scale 2. 12 px of breathing
+        # room separates one story from the next.
+        sy = by + 34
         for idx, (region_, lead, detail, src, when) in enumerate(items):
-            cv.text(bx + 10, sy, lead, 2, INK, bold=True)
-            dlines = wrap_text(detail, 2, col_w - 20)
-            cv.text_lines(bx + 10, sy + 15, dlines[:3], 2, INK, leading=14)
-            cv.text(bx + 10, sy + 15 + 3 * 14 + 1,
-                    src + " · " + when, 1, MUTED, bold=True)
-            sy += 67
+            cv.text(bx + 10, sy, lead, 2, REGION_COLORS[region], bold=True)
+            cv.text(bx + 10, sy + 19, detail, 2, SLATE)
+            cv.text(bx + 10, sy + 42, src + " · " + when, 2, SRC, bold=True)
+            sy += 68
             if idx < len(items) - 1:
-                cv.hline(bx + 10, sy - 1, col_w - 20, LINE)
+                cv.hline(bx + 10, sy - 2, col_w - 20, LINE)
 
 
 def render_footer(cv):
     cv.rect(0, 1000, W, 24, DARK)
-    note = ("JUDGE NOTE: 28 DISTINCT DATED EVENTS FROM FRI 27 NOV 2026 (UTC) - "
-            "6 REGIONS, 7 BEATS - EVERY STORY CARRIES SOURCE + TIME.")
+    note = ("28 STORIES FROM FRI 27 NOV 2026 - EVERY STORY CARRIES "
+            "ITS SOURCE AND TIME IN UTC.")
     cv.text(16, 1008, note, 1, DARK_SUB, bold=True)
 
 
